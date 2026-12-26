@@ -56,4 +56,5 @@ test('built dist output contains expected pages and security metadata', () => {
   assert.ok(!indexHtml.includes('/og-image.png'), 'og-image.png should not be referenced');
   assert.ok(!indexHtml.includes('Μάθε για το ΕΛ/ΛΑΚ'), 'old og:title should not be present');
   assert.ok(indexHtml.includes('filterSoftwareGrid'), 'unified filter function should be present');
+  assert.ok(indexHtml.includes('https://compass.librehub.gr/'), 'LibreCompass link should be present');
 });
