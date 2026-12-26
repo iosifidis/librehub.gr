@@ -4,7 +4,7 @@
 # in src/content/software/ and public/images/ (bind-mounted
 # from the host) and re-runs `npm run build` automatically.
 # ============================================================
-FROM node:20-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 

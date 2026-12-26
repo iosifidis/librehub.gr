@@ -7,13 +7,10 @@ import SoftwareGrid from '../components/SoftwareGrid.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
 import { resolvePath } from '../utils/paths';
+import { getUniqueCategories } from '../utils/software';
 
 const allSoftware = await getCollection('software');
-
-// Extract unique categories
-const allCategories = [...new Set(allSoftware.flatMap((s) => s.data.categories))].sort((a, b) =>
-  a.localeCompare(b, 'el')
-);
+const allCategories = getUniqueCategories(allSoftware);
 ---
 
 <BaseLayout
@@ -24,7 +21,7 @@ const allCategories = [...new Set(allSoftware.flatMap((s) => s.data.categories))
 
   <main id="main-content">
     <!-- Hero with search -->
-    <Hero totalCount={allSoftware.length} />
+    <Hero totalCount={allSoftware.length} categoryCount={allCategories.length} />
 
     <!-- Software directory section -->
     <section id="software-grid-section" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">

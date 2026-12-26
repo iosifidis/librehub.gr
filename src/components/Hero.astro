@@ -1,8 +1,9 @@
 ---
 interface Props {
   totalCount: number;
+  categoryCount?: number;
 }
-const { totalCount } = Astro.props;
+const { totalCount, categoryCount = 10 } = Astro.props;
 ---
 
 <section
@@ -83,7 +84,7 @@ const { totalCount } = Astro.props;
       </div>
       <div class="hidden sm:block w-px bg-white/20 self-stretch"></div>
       <div class="text-center">
-        <div class="text-3xl font-bold text-white">10+</div>
+        <div class="text-3xl font-bold text-white">{categoryCount}+</div>
         <div class="text-sm text-green-200 mt-0.5">Κατηγορίες</div>
       </div>
       <div class="hidden sm:block w-px bg-white/20 self-stretch"></div>

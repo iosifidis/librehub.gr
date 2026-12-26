@@ -4,12 +4,13 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection, render } from 'astro:content';
 import { categoryToSlug } from '../../utils/slugify';
+import { getSoftwareSlug } from '../../utils/software';
 import { resolvePath } from '../../utils/paths';
 
 export async function getStaticPaths() {
   const allSoftware = await getCollection('software');
   return allSoftware.map((entry) => ({
-    params: { slug: entry.id.replace(/\.md$/, '') },
+    params: { slug: getSoftwareSlug(entry) },
     props: { entry },
   }));
 }
@@ -40,7 +41,7 @@ const { title, alternative_to, categories, logo, license, description, website }
           class="h-20 w-20 rounded-2xl object-contain p-2 bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm flex-shrink-0"
           width="80"
           height="80"
-          onerror={`this.src='${resolvePath('/images/placeholder.svg')}'`}
+          onerror={`this.onerror=null; this.src='${resolvePath('/images/placeholder.svg')}';`}
         />
         <div class="flex-1 min-w-0">
           <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{title}</h1>
