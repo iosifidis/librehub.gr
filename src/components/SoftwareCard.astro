@@ -1,5 +1,6 @@
 ---
 import { resolvePath } from '../utils/paths';
+import { categoryToSlug } from '../utils/slugify';
 
 interface Props {
   title: string;
@@ -83,6 +84,7 @@ const searchText = [title, ...alternative_to, ...categories, description].join('
         <button
           type="button"
           data-category-filter={cat}
+          data-category-href={resolvePath(`/category/${categoryToSlug(cat)}`)}
           class="inline-block rounded-full bg-green-50 dark:bg-green-950/60 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800 px-2.5 py-0.5 text-xs font-medium hover:bg-green-100 dark:hover:bg-green-900 transition-colors duration-150 cursor-pointer"
         >
           {cat}
@@ -117,14 +119,17 @@ const searchText = [title, ...alternative_to, ...categories, description].join('
 </article>
 
 <script>
-  // Category filter click from within cards
-  document.querySelectorAll('[data-category-filter]').forEach(btn => {
+  // Category filter click from within cards (filters on index, navigates on subpages)
+  document.querySelectorAll<HTMLButtonElement>('[data-category-filter]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const cat = (btn as HTMLElement).dataset.categoryFilter;
-      if (cat && (window as any).filterByCategory) {
-        (window as any).filterByCategory(cat);
+      const cat = btn.dataset.categoryFilter;
+      const href = btn.dataset.categoryHref;
+      if (cat && window.filterByCategory) {
+        window.filterByCategory(cat);
         document.getElementById('software-grid-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (href) {
+        window.location.href = href;
       }
     });
   });

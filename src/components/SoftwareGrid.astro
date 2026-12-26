@@ -1,31 +1,14 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import SoftwareCard from './SoftwareCard.astro';
-
-interface SoftwareEntry {
-  slug: string;
-  data: {
-    title: string;
-    alternative_to: string[];
-    categories: string[];
-    logo: string;
-    license: string;
-    description: string;
-    website: string;
-    featured?: boolean;
-  };
-}
+import { getSoftwareSlug, sortSoftwareEntries } from '../utils/software';
 
 interface Props {
-  entries: SoftwareEntry[];
+  entries: CollectionEntry<'software'>[];
 }
 
 const { entries } = Astro.props;
-// Sort: featured first, then alphabetically
-const sorted = [...entries].sort((a, b) => {
-  if (a.data.featured && !b.data.featured) return -1;
-  if (!a.data.featured && b.data.featured) return 1;
-  return a.data.title.localeCompare(b.data.title, 'el');
-});
+const sorted = sortSoftwareEntries(entries);
 ---
 
 <!-- Search + count row -->
@@ -64,7 +47,7 @@ const sorted = [...entries].sort((a, b) => {
       license={entry.data.license}
       description={entry.data.description}
       website={entry.data.website}
-      slug={entry.id.replace(/\.md$/, '')}
+      slug={getSoftwareSlug(entry)}
       featured={entry.data.featured}
     />
   ))}
@@ -135,6 +118,14 @@ const sorted = [...entries].sort((a, b) => {
     }
     if (emptyState) emptyState.classList.toggle('hidden', count > 0);
   }
+
+  // Expose single source of truth for grid filtering (used by CategoryFilter)
+  declare global {
+    interface Window {
+      filterSoftwareGrid?: () => void;
+    }
+  }
+  window.filterSoftwareGrid = filterCards;
 
   // Initialize on load to hide non-featured items initially
   filterCards();

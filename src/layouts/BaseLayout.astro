@@ -11,7 +11,7 @@ interface Props {
 const {
   title,
   description = 'Ανακαλύψτε ανοιχτού κώδικα εναλλακτικά λύσεις για ιδιόκτητο λογισμικό. Δωρεάν, ελεύθερο και ανοιχτό λογισμικό για κάθε ανάγκη.',
-  image = '/og-image.png',
+  image = '/librehub.png',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -35,7 +35,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={`${title} | Μάθε για το ΕΛ/ΛΑΚ`} />
+    <meta property="og:title" content={`${title} | LibreHub`} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image.startsWith('http') ? image : new URL(resolvePath(image), Astro.site).href} />
 

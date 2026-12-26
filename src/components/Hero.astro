@@ -1,8 +1,9 @@
 ---
 interface Props {
   totalCount: number;
+  categoryCount?: number;
 }
-const { totalCount } = Astro.props;
+const { totalCount, categoryCount = 10 } = Astro.props;
 ---
 
 <section
@@ -73,6 +74,24 @@ const { totalCount } = Astro.props;
         <button type="button" class="quick-search underline hover:text-white transition-colors" data-q="Office" aria-label="Γρήγορη αναζήτηση: Εναλλακτικά του Office">Εναλλακτικά του Office</button>,
         <button type="button" class="quick-search underline hover:text-white transition-colors" data-q="Windows" aria-label="Γρήγορη αναζήτηση: Εναλλακτικά των Windows">Εναλλακτικά των Windows</button>
       </p>
+      <div class="mt-6">
+        <a
+          href="https://compass.librehub.gr/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LibreCompass — Βρείτε το κατάλληλο εργαλείο σε 3 βήματα (ανοίγει σε νέα καρτέλα)"
+          class="inline-flex items-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 px-4 py-2.5 text-sm font-medium text-white backdrop-blur-sm ring-1 ring-white/30 transition-all duration-200"
+        >
+          <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="m14.828 9.172-4.242 1.414-1.414 4.242 4.242-1.414 1.414-4.242Z"/>
+          </svg>
+          <span>Δεν ξέρετε τι ψάχνετε; Δοκιμάστε το <strong>LibreCompass</strong> (Οδηγός 3 βημάτων)</span>
+          <svg class="h-3.5 w-3.5 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+          </svg>
+        </a>
+      </div>
     </div>
 
     <!-- Stats row -->
@@ -83,7 +102,7 @@ const { totalCount } = Astro.props;
       </div>
       <div class="hidden sm:block w-px bg-white/20 self-stretch"></div>
       <div class="text-center">
-        <div class="text-3xl font-bold text-white">10+</div>
+        <div class="text-3xl font-bold text-white">{categoryCount}+</div>
         <div class="text-sm text-green-200 mt-0.5">Κατηγορίες</div>
       </div>
       <div class="hidden sm:block w-px bg-white/20 self-stretch"></div>
