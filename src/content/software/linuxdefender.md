@@ -5,7 +5,7 @@ categories: ["Εργαλεία", "Ασφάλεια"]
 website: "https://github.com/demosthenesk/Linux-Defender"
 logo: "/images/linux-defender.png"
 license: "GPL-2.0-or-later"
-description: "Το **Linux Defender** είναι ελεύθερο antivirus για την επιφάνεια εργασίας του Linux. Βασίζεται στη μηχανή **ClamAV** και έχει σύγχρονο γραφικό περιβάλλον σε Qt 6. Διανέμεται ως ένα αυτόνομο **AppImage** (~28 MB) που περιέχει ήδη το ClamAV, οπότε δεν χρειάζεται εγκατάσταση πακέτων ούτε δικαιώματα root."
+description: "Το Linux Defender είναι ελεύθερο antivirus για την επιφάνεια εργασίας του Linux. Βασίζεται στη μηχανή ClamAV και έχει σύγχρονο γραφικό περιβάλλον σε Qt 6. Διανέμεται ως ένα αυτόνομο AppImage (~28 MB) που περιέχει ήδη το ClamAV, οπότε δεν χρειάζεται εγκατάσταση πακέτων ούτε δικαιώματα root."
 featured: false
 ---
 
